@@ -1,0 +1,70 @@
+.targets {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.targets div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.targets dt {
+  width: 38px;
+  color: var(--ink-soft);
+}
+
+.targets dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.targets .met {
+  color: var(--ink-soft);
+}
+
+.targets .close {
+  background: var(--marigold);
+  font-weight: 600;
+}
+
+/* Missed, but answered or solved since */
+.targets .late {
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+/* Missed, and still waiting */
+.targets .breached {
+  background: var(--raspberry);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.roomy {
+  gap: 12px;
+}
+
+.roomy div {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.roomy dt {
+  width: auto;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.roomy .due {
+  width: 100%;
+  padding: 0;
+  color: var(--ink-soft);
+}

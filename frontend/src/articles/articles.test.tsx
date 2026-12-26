@@ -28,6 +28,8 @@ const article: Article = {
       created_at: now,
       first_answered_at: now,
       solved_at: now,
+      reply_due_at: now,
+      solve_due_at: now,
     },
   ],
 };

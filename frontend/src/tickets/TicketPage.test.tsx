@@ -39,6 +39,8 @@ beforeEach(() => {
       created_at: at,
       first_answered_at: null,
       solved_at: null,
+      reply_due_at: "2020-06-01T12:00:00Z",
+      solve_due_at: new Date(Date.now() + 90.5 * 60_000).toISOString(),
     },
     contact: {
       id: 1,
@@ -111,6 +113,10 @@ test("shows the conversation in order, with notes and changes told apart", async
   expected.forEach((texts, index) => {
     for (const text of texts) expect(items[index]).toHaveTextContent(text);
   });
+  const targets = within(screen.getByRole("region", { name: "Targets" }));
+  expect(targets.getByText(/^Due 1 Jun 2020/)).toBeVisible();
+  expect(targets.getByText(/^Breached by/)).toBeVisible();
+  expect(targets.getByText("1h 30m left")).toBeVisible();
   expect(screen.getByText("Operations Director")).toBeVisible();
   expect(screen.getByRole("link", { name: "jonas@kestrel.example" })).toBeVisible();
 });

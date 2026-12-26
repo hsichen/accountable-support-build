@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Ticket } from "../api";
 import { PriorityLabel, StatusBadge } from "../components/Badges";
+import { Targets } from "../components/Targets";
 import { TimeAgo } from "../components/TimeAgo";
 import type { SortColumn } from "./filters";
 import { TicketLink } from "./TicketLink";
@@ -45,6 +46,7 @@ export const COLUMNS: TicketColumn[] = [
     sort: "priority",
     render: (ticket) => <PriorityLabel priority={ticket.priority} />,
   },
+  { label: "Targets", sort: "due", render: (ticket) => <Targets ticket={ticket} /> },
   {
     label: "Assignee",
     sort: "assignee",

@@ -7,6 +7,7 @@ import { PriorityLabel, StatusBadge } from "../components/Badges";
 import { Button } from "../components/Button";
 import { Message } from "../components/Message";
 import { Panel } from "../components/Panel";
+import { Targets } from "../components/Targets";
 import { dateAndTime } from "../dates";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
@@ -68,6 +69,9 @@ function Detail({ ticketId, detail }: { ticketId: string; detail: TicketDetail }
         </div>
         <aside className={styles.side} aria-label="About this ticket">
           <TicketControls ticketId={ticketId} ticket={ticket} />
+          <Panel title="Targets">
+            <Targets ticket={ticket} showDue />
+          </Panel>
           <Panel title="Customer">
             <div>
               <p className={styles.name}>{contact.name}</p>
