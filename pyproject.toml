@@ -1,0 +1,30 @@
+[project]
+name = "accountable-support"
+version = "0.1.0"
+description = "The ticket system for the support team behind Accountable"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.5",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+
+[tool.mypy]
+mypy_path = "backend"
+files = ["backend"]
+explicit_package_bases = true
+strict = true
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+]
