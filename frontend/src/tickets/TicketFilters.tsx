@@ -1,3 +1,4 @@
+import { AlarmClockOff } from "lucide-react";
 import { PRIORITIES, STATUSES, type Status } from "../api";
 import { Button } from "../components/Button";
 import { useOrganizations, useTeam } from "../queries";
@@ -31,9 +32,20 @@ export function TicketFilters({ params, statusCounts, onChange }: TicketFiltersP
 
   return (
     <div className={styles.filters}>
-      <div className={styles.statuses} role="group" aria-label="Status">
-        {statusButton("All", "", total)}
-        {STATUSES.map((status) => statusButton(status, status, statusCounts?.[status]))}
+      <div className={styles.top}>
+        <div className={styles.statuses} role="group" aria-label="Status">
+          {statusButton("All", "", total)}
+          {STATUSES.map((status) => statusButton(status, status, statusCounts?.[status]))}
+        </div>
+        <button
+          type="button"
+          className={styles.breached}
+          aria-pressed={params.has("breached")}
+          onClick={() => onChange({ breached: params.has("breached") ? "" : "true" })}
+        >
+          <AlarmClockOff size={16} aria-hidden />
+          Breached only
+        </button>
       </div>
       <div className={styles.row}>
         <SearchBox value={value("search")} onSearch={(search) => onChange({ search })} />

@@ -17,6 +17,8 @@ const ticket: Ticket = {
   created_at: new Date().toISOString(),
   first_answered_at: null,
   solved_at: null,
+  reply_due_at: new Date(Date.now() + 4 * 3_600_000).toISOString(),
+  solve_due_at: new Date(Date.now() + 24 * 3_600_000).toISOString(),
 };
 
 const fetchMock = vi.fn<typeof fetch>();
@@ -120,6 +122,16 @@ test("search, filters and sorting are sent to the backend, and can be cleared", 
   await user.click(screen.getByRole("button", { name: "Clear filters" }));
   await waitFor(() => expect(lastSearch()).toEqual(sorting));
   expect(screen.getByRole("searchbox")).toHaveValue("");
+});
+
+test("the list can be narrowed to breached tickets", async () => {
+  const user = show();
+  const button = await screen.findByRole("button", { name: "Breached only" });
+  await user.click(button);
+  await waitFor(() => expect(lastSearch()).toEqual({ breached: "true" }));
+  expect(button).toHaveAttribute("aria-pressed", "true");
+  await user.click(button);
+  await waitFor(() => expect(lastSearch()).toEqual({}));
 });
 
 test("filters in the address are applied", async () => {
