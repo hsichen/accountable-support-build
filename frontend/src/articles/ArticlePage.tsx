@@ -5,6 +5,7 @@ import type { Article } from "../api";
 import { StatusBadge } from "../components/Badges";
 import { Button, ButtonLink } from "../components/Button";
 import { Message } from "../components/Message";
+import { TicketLink } from "../tickets/TicketLink";
 import { ArticleBody } from "./ArticleBody";
 import styles from "./ArticlePage.module.css";
 import { isNotFound, useArticle } from "./queries";
@@ -74,7 +75,9 @@ function ArticleView({ article }: { article: Article }) {
             <ul className={styles.tickets}>
               {article.tickets.map((ticket) => (
                 <li key={ticket.id}>
-                  <p className={styles.subject}>{ticket.subject}</p>
+                  <TicketLink id={ticket.id} className={styles.subject}>
+                    {ticket.subject}
+                  </TicketLink>
                   <p className={styles.secondary}>
                     <span className="mono">{ticket.id}</span> {ticket.organization.name}
                   </p>

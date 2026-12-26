@@ -126,7 +126,11 @@ test("an article shows its text and its tickets", async () => {
   expect(screen.getByText("Turn it on.").closest("ol")).toBeInTheDocument();
   expect(screen.getByText("just now")).toBeInTheDocument();
   const tickets = within(screen.getByRole("region", { name: /Linked tickets/ }));
-  for (const text of ["Wi-Fi for visitors", "1001", "Solved"]) {
+  expect(tickets.getByRole("link", { name: "Wi-Fi for visitors" })).toHaveAttribute(
+    "href",
+    "/tickets/1001",
+  );
+  for (const text of ["1001", "Solved"]) {
     expect(tickets.getByText(text)).toBeInTheDocument();
   }
 });

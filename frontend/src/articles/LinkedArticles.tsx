@@ -2,39 +2,29 @@ import { Plus, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Button } from "../components/Button";
+import { Panel } from "../components/Panel";
 import { SearchBox } from "../components/SearchBox";
 import styles from "./LinkedArticles.module.css";
 import { useArticles, useChangeLink, useLinkedArticles } from "./queries";
 
-/** The articles linked to a ticket, with a search to link more. For the ticket's page. */
+/** The articles linked to a ticket, with a search to link more. */
 export function LinkedArticles({ ticketId }: { ticketId: number }) {
   const linked = useLinkedArticles(ticketId);
   const changeLink = useChangeLink(ticketId);
   const [isSearching, setIsSearching] = useState(false);
 
   return (
-    <section className={styles.panel} aria-labelledby="linked-articles">
-      <div className={styles.heading}>
-        <h2 id="linked-articles">Help articles</h2>
-        <Button aria-expanded={isSearching} onClick={() => setIsSearching(!isSearching)}>
-          {isSearching ? (
-            "Done"
-          ) : (
-            <>
-              <Plus size={16} aria-hidden />
-              Link an article
-            </>
-          )}
-        </Button>
-      </div>
-
+    <Panel title="Help articles">
       {linked.isError && <p role="alert">The linked articles couldn't be loaded.</p>}
       {linked.data?.length === 0 && <p className={styles.secondary}>No articles linked yet.</p>}
       <ul className={styles.articles} aria-label="Linked articles">
         {linked.data?.map(({ id, title, category }) => (
           <li key={id}>
             <div>
-              <Link to={`/articles/${id}`}>{title}</Link>
+              {/* A new tab, so a half-written reply on the ticket isn't lost */}
+              <Link to={`/articles/${id}`} target="_blank" title="Opens in a new tab">
+                {title}
+              </Link>
               <p className={styles.secondary}>{category}</p>
             </div>
             <button
@@ -63,7 +53,17 @@ export function LinkedArticles({ ticketId }: { ticketId: number }) {
           onLink={(articleId) => changeLink.mutate({ articleId, isLinked: true })}
         />
       )}
-    </section>
+      <Button aria-expanded={isSearching} onClick={() => setIsSearching(!isSearching)}>
+        {isSearching ? (
+          "Done"
+        ) : (
+          <>
+            <Plus size={16} aria-hidden />
+            Link an article
+          </>
+        )}
+      </Button>
+    </Panel>
   );
 }
 

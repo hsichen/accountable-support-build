@@ -16,7 +16,8 @@ export const ARTICLES_KEY = "articles";
 const RETRIES = 3;
 
 export function isNotFound(error: Error | null): boolean {
-  return error instanceof RequestError && error.status === 404;
+  // 422 is an address that isn't a number
+  return error instanceof RequestError && [404, 422].includes(error.status);
 }
 
 export function useArticles(params: URLSearchParams) {

@@ -5,12 +5,14 @@ import { EditArticlePage, NewArticlePage } from "./articles/ArticleEditorPages";
 import { Layout } from "./components/Layout";
 import { NotFoundPage } from "./components/NotFoundPage";
 import { TicketListPage } from "./tickets/TicketListPage";
+import { TicketPage } from "./tickets/TicketPage";
 
 export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<TicketListPage />} />
+        <Route path="tickets/:ticketId" element={<TicketPage />} />
         <Route path="articles" element={<ArticleListPage />} />
         <Route path="articles/new" element={<NewArticlePage />} />
         <Route path="articles/:articleId" element={<ArticlePage />} />
