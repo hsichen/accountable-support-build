@@ -1,0 +1,73 @@
+.status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--midnight);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.new {
+  background: var(--cerulean);
+  color: #ffffff;
+}
+
+.open {
+  background: var(--marigold);
+}
+
+.waiting {
+  background: var(--sea-mist);
+}
+
+.solved {
+  background: var(--sea-green);
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.bars span {
+  width: 4px;
+  border-radius: 1px;
+  background: var(--sea-mist);
+}
+
+.bars span:nth-child(1) {
+  height: 5px;
+}
+
+.bars span:nth-child(2) {
+  height: 8px;
+}
+
+.bars span:nth-child(3) {
+  height: 11px;
+}
+
+.bars span:nth-child(4) {
+  height: 14px;
+}
+
+.bars .filled {
+  background: var(--midnight);
+}
+
+.urgent {
+  color: var(--danger-ink);
+  font-weight: 650;
+}
+
+.urgent .bars .filled {
+  background: var(--raspberry);
+}

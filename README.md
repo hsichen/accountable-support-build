@@ -6,4 +6,29 @@ Make your own copy with **Use this template** rather than a fork. The steps are 
 
 ## Running the app
 
-Nothing to run yet. The agents fill this in as they build the app.
+You need two things installed first:
+
+- **Node.js 24 or later**, from [nodejs.org](https://nodejs.org)
+- **uv**, which runs the Python backend and installs Python for you:
+  - Mac or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+  - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+
+Open a new terminal in this folder and run:
+
+```
+npm run dev
+```
+
+The first run downloads what it needs, which can take a few minutes. When it says Support is ready, open http://localhost:5180. Press Ctrl+C in the terminal to stop it. Your changes are kept for next time, in `backend/data/support.db`.
+
+### What it does so far
+
+- **Tickets**: the landing page lists every ticket. You can search subjects and customers, filter by status, priority, customer and assignee, sort by any column and add a new ticket.
+
+It starts with sample data: about 150 tickets from the past three months, dated relative to the day you first run it. The conversations, help articles and ratings are in the database, ready for the features that will show them.
+
+### Other commands
+
+- `npm run seed` resets everything to the sample data, after asking
+- `npm test` runs all the tests, and needs Google Chrome
+- `npm run check:quick` runs the type checks and the unit tests, without the end-to-end tests
