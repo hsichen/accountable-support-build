@@ -23,6 +23,12 @@ export interface Organization {
   contacts: Contact[];
 }
 
+export interface Rating {
+  score: number;
+  comment: string | null;
+  created_at: string;
+}
+
 export interface Ticket {
   id: number;
   subject: string;
@@ -34,6 +40,7 @@ export interface Ticket {
   created_at: string;
   first_answered_at: string | null;
   solved_at: string | null;
+  rating: Rating | null;
 }
 
 export interface TicketList {
@@ -49,16 +56,50 @@ export interface NewTicket {
   assignee_id: number | null;
 }
 
+/** What the customer sees on a ticket's satisfaction page. */
+export interface Satisfaction {
+  ticket_id: number;
+  subject: string;
+  contact_name: string;
+  is_solved: boolean;
+  rating: Rating | null;
+}
+
+export interface NewRating {
+  score: number;
+  comment: string;
+}
+
+export class RequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, options);
   if (!response.ok)
-    throw new Error(`${options?.method ?? "GET"} ${path} failed: ${response.status}`);
+    throw new RequestError(
+      `${options?.method ?? "GET"} ${path} failed: ${response.status}`,
+      response.status,
+    );
   return response.json() as Promise<T>;
 }
 
 export function post<T>(path: string, body: unknown): Promise<T> {
+  return send<T>("POST", path, body);
+}
+
+export function put<T>(path: string, body: unknown): Promise<T> {
+  return send<T>("PUT", path, body);
+}
+
+function send<T>(method: string, path: string, body: unknown): Promise<T> {
   return request<T>(path, {
-    method: "POST",
+    method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });

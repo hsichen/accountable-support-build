@@ -24,8 +24,9 @@ The first run downloads what it needs, which can take a few minutes. When it say
 ### What it does so far
 
 - **Tickets**: the landing page lists every ticket. You can search subjects and customers, filter by status, priority, customer and assignee, sort by any column and add a new ticket.
+- **Customer satisfaction**: the ticket list shows each customer's rating and comment. Customers give them on a page of their own at `/satisfaction/` followed by the ticket's number, such as http://localhost:5180/satisfaction/1001. A ticket can be rated once it's solved.
 
-It starts with sample data: about 150 tickets from the past three months, dated relative to the day you first run it. The conversations, help articles and ratings are in the database, ready for the features that will show them.
+It starts with sample data: about 150 tickets from the past three months, dated relative to the day you first run it. The conversations and help articles are in the database, ready for the features that will show them.
 
 ### Other commands
 

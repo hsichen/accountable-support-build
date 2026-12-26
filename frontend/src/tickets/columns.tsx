@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Ticket } from "../api";
 import { PriorityLabel, StatusBadge } from "../components/Badges";
+import { Stars } from "../components/Stars";
 import { fullDate, timeAgo } from "../dates";
 import type { SortColumn } from "./filters";
 import styles from "./TicketTable.module.css";
@@ -54,5 +55,20 @@ export const COLUMNS: TicketColumn[] = [
         {timeAgo(ticket.created_at)}
       </time>
     ),
+  },
+  {
+    label: "Rating",
+    sort: "rating",
+    render: ({ rating }) =>
+      rating && (
+        <>
+          <Stars score={rating.score} />
+          {rating.comment && (
+            <div className={styles.comment} title={rating.comment}>
+              {rating.comment}
+            </div>
+          )}
+        </>
+      ),
   },
 ];

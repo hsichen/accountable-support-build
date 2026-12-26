@@ -17,6 +17,7 @@ const ticket: Ticket = {
   created_at: new Date().toISOString(),
   first_answered_at: null,
   solved_at: null,
+  rating: null,
 };
 
 const fetchMock = vi.fn<typeof fetch>();
@@ -87,6 +88,14 @@ test("the landing page lists the tickets", async () => {
   ]) {
     expect(within(row).getByText(text)).toBeInTheDocument();
   }
+});
+
+test("a rated ticket shows its score and comment", async () => {
+  const rating = { score: 4, comment: "Good service.", created_at: new Date().toISOString() };
+  tickets = [{ ...ticket, rating }];
+  show();
+  expect(await screen.findByRole("img", { name: "4 out of 5" })).toBeInTheDocument();
+  expect(screen.getByText("Good service.")).toBeInTheDocument();
 });
 
 test("search, filters and sorting are sent to the backend, and can be cleared", async () => {

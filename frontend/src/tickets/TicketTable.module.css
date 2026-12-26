@@ -69,3 +69,11 @@
   color: var(--ink-soft);
   font-size: 13.5px;
 }
+
+.comment {
+  overflow: hidden;
+  max-width: 190px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+}

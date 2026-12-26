@@ -2,7 +2,7 @@
 
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, Self
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, StringConstraints
@@ -15,6 +15,7 @@ from support.schema import (
     Status,
     contacts,
     organizations,
+    ratings,
     team_members,
     ticket_entries,
     tickets,
@@ -26,6 +27,25 @@ router = APIRouter(prefix="/api/tickets")
 class Person(BaseModel):
     id: int
     name: str
+
+
+class Rating(BaseModel):
+    """What the customer thought of the answer, from 1 to 5."""
+
+    score: int
+    comment: str | None
+    created_at: datetime
+
+    @classmethod
+    def from_row(cls, row: RowMapping) -> Self | None:
+        """The rating in a row of select_tickets, if the customer has given one."""
+        if row["rating_score"] is None:
+            return None
+        return cls(
+            score=row["rating_score"],
+            comment=row["rating_comment"],
+            created_at=row["rating_created_at"],
+        )
 
 
 class Ticket(BaseModel):
@@ -41,6 +61,7 @@ class Ticket(BaseModel):
     created_at: datetime
     first_answered_at: datetime | None
     solved_at: datetime | None
+    rating: Rating | None
 
 
 class TicketList(BaseModel):
@@ -69,6 +90,7 @@ class SortColumn(StrEnum):
     PRIORITY = "priority"
     ASSIGNEE = "assignee"
     CREATED = "created"
+    RATING = "rating"
 
 
 def rank(column: ColumnElement[str], values: type[StrEnum]) -> ColumnElement[int]:
@@ -84,6 +106,7 @@ SORT_BY: dict[SortColumn, ColumnElement[Any]] = {
     SortColumn.PRIORITY: rank(tickets.c.priority, Priority),
     SortColumn.ASSIGNEE: func.fold(team_members.c.name),
     SortColumn.CREATED: tickets.c.created_at,
+    SortColumn.RATING: ratings.c.score,
 }
 
 
@@ -94,10 +117,14 @@ def select_tickets() -> Select[Any]:
         organizations.c.id.label("organization_id"),
         organizations.c.name.label("organization_name"),
         team_members.c.name.label("assignee_name"),
+        ratings.c.score.label("rating_score"),
+        ratings.c.comment.label("rating_comment"),
+        ratings.c.created_at.label("rating_created_at"),
     ).select_from(
         tickets.join(contacts, tickets.c.contact_id == contacts.c.id)
         .join(organizations, contacts.c.organization_id == organizations.c.id)
         .outerjoin(team_members, tickets.c.assignee_id == team_members.c.id)
+        .outerjoin(ratings, tickets.c.id == ratings.c.ticket_id)
     )
 
 
@@ -116,6 +143,7 @@ def to_ticket(row: RowMapping) -> Ticket:
         created_at=row["created_at"],
         first_answered_at=row["first_answered_at"],
         solved_at=row["solved_at"],
+        rating=Rating.from_row(row),
     )
 
 

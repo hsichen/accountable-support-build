@@ -1,7 +1,7 @@
 /** The ticket list's search, filters and sorting, which are kept in the page's address. */
 
 export type SortColumn =
-  "number" | "subject" | "customer" | "status" | "priority" | "assignee" | "created";
+  "number" | "subject" | "customer" | "status" | "priority" | "assignee" | "created" | "rating";
 
 export const FILTERS = ["search", "status", "priority", "organization_id", "assignee_id"] as const;
 export type Filter = (typeof FILTERS)[number];

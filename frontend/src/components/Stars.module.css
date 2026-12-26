@@ -1,0 +1,11 @@
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--star-empty);
+  vertical-align: middle;
+}
+
+.filled {
+  color: var(--star-edge);
+  fill: var(--marigold);
+}

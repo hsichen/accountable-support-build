@@ -17,6 +17,9 @@
   /* Darker versions for small text on light backgrounds */
   --link: #0c6b8b;
   --danger-ink: #b81e45;
+  /* Star outlines, dark enough to see on white */
+  --star-edge: #b27800;
+  --star-empty: #7d97a0;
 
   --font: "Instrument Sans Variable", system-ui, sans-serif;
   --font-accent: "Instrument Serif", Georgia, serif;
