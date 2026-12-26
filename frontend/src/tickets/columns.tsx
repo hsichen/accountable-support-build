@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Ticket } from "../api";
 import { PriorityLabel, StatusBadge } from "../components/Badges";
+import { Stars } from "../components/Stars";
 import { Targets } from "../components/Targets";
 import { TimeAgo } from "../components/TimeAgo";
 import type { SortColumn } from "./filters";
@@ -40,7 +41,15 @@ export const COLUMNS: TicketColumn[] = [
       </>
     ),
   },
-  { label: "Status", sort: "status", render: (ticket) => <StatusBadge status={ticket.status} /> },
+  {
+    label: "Status",
+    sort: "status",
+    render: (ticket) => (
+      <div className={styles.status}>
+        <StatusBadge status={ticket.status} />
+      </div>
+    ),
+  },
   {
     label: "Priority",
     sort: "priority",
@@ -57,5 +66,16 @@ export const COLUMNS: TicketColumn[] = [
     label: "Created",
     sort: "created",
     render: (ticket) => <TimeAgo at={ticket.created_at} />,
+  },
+  {
+    label: "Rating",
+    sort: "rating",
+    render: ({ rating }) =>
+      rating && (
+        <div className={styles.rating}>
+          <Stars score={rating.score} />
+          {rating.comment && <div className={styles.comment}>{rating.comment}</div>}
+        </div>
+      ),
   },
 ];

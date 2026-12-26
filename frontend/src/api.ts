@@ -23,6 +23,12 @@ export interface Organization {
   contacts: Contact[];
 }
 
+export interface Rating {
+  score: number;
+  comment: string | null;
+  created_at: string;
+}
+
 export interface Ticket {
   id: number;
   subject: string;
@@ -36,6 +42,7 @@ export interface Ticket {
   solved_at: string | null;
   reply_due_at: string;
   solve_due_at: string;
+  rating: Rating | null;
 }
 
 export interface TicketList {
@@ -49,6 +56,20 @@ export interface NewTicket {
   contact_id: number;
   priority: Priority;
   assignee_id: number | null;
+}
+
+/** What the customer sees on a ticket's satisfaction page. */
+export interface Satisfaction {
+  ticket_id: number;
+  subject: string;
+  contact_name: string;
+  is_solved: boolean;
+  rating: Rating | null;
+}
+
+export interface NewRating {
+  score: number;
+  comment: string;
 }
 
 export interface ArticleSummary {

@@ -20,6 +20,7 @@ const ticket = (answered: number | null, solved: number | null): Ticket => ({
   solved_at: solved === null ? null : at(solved),
   reply_due_at: at(4),
   solve_due_at: at(24),
+  rating: null,
 });
 
 test.each([

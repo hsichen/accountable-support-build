@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, expect, test, vi } from "vitest";
@@ -41,6 +41,7 @@ beforeEach(() => {
       solved_at: null,
       reply_due_at: "2020-06-01T12:00:00Z",
       solve_due_at: new Date(Date.now() + 90.5 * 60_000).toISOString(),
+      rating: null,
     },
     contact: {
       id: 1,
@@ -137,6 +138,36 @@ test.each([
   expect(sent("POST")).toEqual([
     ["/api/tickets/1001/entries", { kind, body: "It works now." }],
   ]);
+});
+
+test("a solved ticket shows the satisfaction link, then the rating", async () => {
+  detail.ticket.status = "Solved";
+  show();
+  const panel = within(await screen.findByRole("region", { name: "Customer satisfaction" }));
+  expect(panel.getByText("Not rated yet.")).toBeVisible();
+  expect(panel.getByRole("link")).toHaveAttribute(
+    "href",
+    `${window.location.origin}/satisfaction/1001`,
+  );
+
+  const rating = { score: 4, comment: "Good service.", created_at: at };
+  detail = { ...detail, ticket: { ...detail.ticket, rating } };
+  window.dispatchEvent(new Event("visibilitychange"));
+  expect(await panel.findByRole("img", { name: "4 out of 5" })).toBeVisible();
+  expect(panel.getByText("Good service.")).toBeVisible();
+});
+
+test("a ticket that isn't solved has no satisfaction link, but keeps an earlier rating", async () => {
+  show();
+  await screen.findByText("The Wi-Fi drops.");
+  expect(screen.queryByRole("region", { name: "Customer satisfaction" })).not.toBeInTheDocument();
+  cleanup();
+
+  detail.ticket.rating = { score: 2, comment: null, created_at: at };
+  show();
+  const panel = within(await screen.findByRole("region", { name: "Customer satisfaction" }));
+  expect(panel.getByRole("img", { name: "2 out of 5" })).toBeVisible();
+  expect(panel.queryByRole("link")).not.toBeInTheDocument();
 });
 
 test("says who a reply is written as", async () => {

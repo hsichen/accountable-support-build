@@ -21,6 +21,7 @@ const ticket: Ticket = {
   solved_at: null,
   reply_due_at: at(10),
   solve_due_at: at(190),
+  rating: null,
 };
 
 beforeEach(() => {

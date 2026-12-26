@@ -30,6 +30,7 @@ const article: Article = {
       solved_at: now,
       reply_due_at: now,
       solve_due_at: now,
+      rating: null,
     },
   ],
 };

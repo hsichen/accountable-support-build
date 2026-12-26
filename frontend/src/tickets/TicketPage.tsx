@@ -9,6 +9,7 @@ import { Message } from "../components/Message";
 import { Panel } from "../components/Panel";
 import { Targets } from "../components/Targets";
 import { dateAndTime } from "../dates";
+import { SatisfactionPanel } from "../satisfaction/SatisfactionPanel";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
 import { useTicket } from "./queries";
@@ -72,6 +73,7 @@ function Detail({ ticketId, detail }: { ticketId: string; detail: TicketDetail }
           <Panel title="Targets">
             <Targets ticket={ticket} showDue />
           </Panel>
+          <SatisfactionPanel ticket={ticket} />
           <Panel title="Customer">
             <div>
               <p className={styles.name}>{contact.name}</p>

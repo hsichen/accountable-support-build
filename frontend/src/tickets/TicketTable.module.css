@@ -15,7 +15,7 @@
   position: sticky;
   z-index: 1;
   top: 0;
-  padding: 6px 4px;
+  padding: 6px 0;
   background: var(--panel);
   color: var(--ink-soft);
   font-size: 13px;
@@ -47,14 +47,12 @@
 }
 
 .table td {
-  padding: 11px 12px;
+  padding: 11px 8px;
   border-top: 1px solid var(--line);
-  white-space: nowrap;
 }
 
 .table td:nth-child(2) {
-  width: 40%;
-  white-space: normal;
+  width: 26%;
 }
 
 .table tbody tr:hover {
@@ -92,18 +90,35 @@
   font-size: 13.5px;
 }
 
-/* On a narrow window, wrap text so every column fits */
+/* The whole comment is on the ticket's page */
+.comment {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* On a narrow window, tighten the columns so they all fit */
 @media (max-width: 1240px) {
   .table td {
-    padding-inline: 8px;
+    padding-inline: 6px;
+  }
+
+  .table th button {
+    gap: 2px;
+    padding-inline: 6px;
+  }
+
+  /* "Waiting on customer" on two lines */
+  .status > * {
+    border-radius: 14px;
     white-space: normal;
   }
 
-  .table td:nth-child(2) {
-    width: 22%;
-  }
-
-  .table th {
-    padding-inline: 0;
+  .rating svg {
+    width: 13px;
   }
 }

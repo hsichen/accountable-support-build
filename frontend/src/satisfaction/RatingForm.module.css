@@ -1,0 +1,75 @@
+.form {
+  display: grid;
+  gap: 24px;
+}
+
+.scores {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.scores legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 -8px;
+}
+
+.row label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Over the whole label but invisible, so the star is what shows */
+.row input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.row svg {
+  color: var(--star-empty);
+  transition: fill 120ms;
+}
+
+/* The chosen star and every star before it */
+.row label:has(input:checked) svg,
+.row label:has(~ label input:checked) svg {
+  color: var(--star-edge);
+  fill: var(--marigold);
+}
+
+.row label:hover svg {
+  color: var(--star-edge);
+}
+
+.row label:has(input:checked) {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.row label:has(input:focus-visible) {
+  outline: 2px solid var(--cerulean);
+}
+
+.problem {
+  color: var(--danger-ink);
+  font-weight: 550;
+}
