@@ -1,14 +1,18 @@
 import { Search } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import styles from "./TicketFilters.module.css";
+import styles from "./SearchBox.module.css";
 
 const PAUSE_MS = 200;
 
 /** Searches after a short pause in typing, so the list doesn't reload on every key. */
 export function SearchBox({
+  label,
+  placeholder,
   value,
   onSearch,
 }: {
+  label: string;
+  placeholder: string;
   value: string;
   onSearch: (value: string) => void;
 }) {
@@ -38,8 +42,8 @@ export function SearchBox({
       <Search size={17} aria-hidden />
       <input
         type="search"
-        aria-label="Search tickets"
-        placeholder="Search subjects and customers"
+        aria-label={label}
+        placeholder={placeholder}
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
