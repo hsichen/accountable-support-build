@@ -51,6 +51,36 @@ export interface NewTicket {
   assignee_id: number | null;
 }
 
+export interface ArticleSummary {
+  id: number;
+  title: string;
+  category: string;
+  /** The first paragraph of the body. */
+  summary: string;
+  updated_at: string;
+  ticket_count: number;
+}
+
+export interface ArticleList {
+  articles: ArticleSummary[];
+  /** Every category, with how many articles match the search in each. */
+  categories: { name: string; count: number }[];
+}
+
+/** What the team writes, for a new article or an edited one. */
+export interface ArticleContent {
+  title: string;
+  category: string;
+  body: string;
+}
+
+export interface Article extends ArticleContent {
+  id: number;
+  created_at: string;
+  updated_at: string;
+  tickets: Ticket[];
+}
+
 export type MessageKind = "customer" | "reply" | "note";
 
 interface EntryBase {
@@ -114,6 +144,10 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
 
 export function post<T>(path: string, body: unknown): Promise<T> {
   return send<T>("POST", path, body);
+}
+
+export function put<T>(path: string, body: unknown): Promise<T> {
+  return send<T>("PUT", path, body);
 }
 
 export function patch<T>(path: string, body: unknown): Promise<T> {

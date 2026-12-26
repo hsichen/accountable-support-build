@@ -60,6 +60,7 @@ beforeEach(() => {
         status_counts: { New: 0, Open: 1, "Waiting on customer": 0, Solved: 0 },
       });
     }
+    if (path.endsWith("/articles")) return Response.json([]);
     if (failure) return new Response("", { status: failure });
     if (options?.method === "POST") {
       const added = JSON.parse(String(options.body));

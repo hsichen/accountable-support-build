@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import type { TicketDetail } from "../api";
+import { LinkedArticles } from "../articles/LinkedArticles";
 import { PriorityLabel, StatusBadge } from "../components/Badges";
 import { Button } from "../components/Button";
 import { Message } from "../components/Message";
@@ -81,6 +82,7 @@ function Detail({ ticketId, detail }: { ticketId: string; detail: TicketDetail }
               </a>
             </div>
           </Panel>
+          <LinkedArticles ticketId={ticket.id} />
           <Panel title="Dates">
             <dl className={styles.dates}>
               <DateRow label="Created" at={ticket.created_at} />

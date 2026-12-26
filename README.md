@@ -25,10 +25,11 @@ The first run downloads what it needs, which can take a few minutes. When it say
 
 - **Tickets**: the landing page lists every ticket. You can search subjects and customers, filter by status, priority, customer and assignee, sort by any column and add a new ticket.
 - **A ticket's page**: click a ticket to see its conversation, oldest first, with internal notes and every change of status, priority or assignee. You can add a reply, an internal note or the customer's answer, and change the status, priority or assignee. No email is sent.
+- **Knowledge base**: help articles, with a search and categories. You can write a new article, edit one, and see the tickets it's linked to. From a ticket's page you can search the articles and link them to it.
 - **SLA targets**: the list shows the time left to first reply to each ticket and to solve it, based on its priority. Tickets close to a target are marked, tickets past one are flagged as breached, and "Breached only" shows just those. Sort by Targets to put the most overdue at the top. A ticket's page shows its targets too.
 - **Dashboard**: charts for the past 14 weeks show ticket volume, the median time to first reply and to solve for each priority, SLA breaches and the satisfaction score. Any chart can be shown as a table.
 
-It starts with sample data: about 150 tickets from the past three months, dated relative to the day you first run it. The help articles and ratings are in the database, ready for the features that will show them.
+It starts with sample data: about 150 tickets from the past three months, dated relative to the day you first run it. The ratings are in the database, ready for the feature that will show them.
 
 ### Other commands
 
