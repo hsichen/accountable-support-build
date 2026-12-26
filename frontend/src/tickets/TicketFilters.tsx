@@ -1,9 +1,9 @@
 import { AlarmClockOff } from "lucide-react";
 import { PRIORITIES, STATUSES, type Status } from "../api";
 import { Button } from "../components/Button";
+import { SearchBox } from "../components/SearchBox";
 import { useOrganizations, useTeam } from "../queries";
 import { FILTERS, type Filter } from "./filters";
-import { SearchBox } from "./SearchBox";
 import styles from "./TicketFilters.module.css";
 
 interface TicketFiltersProps {
@@ -48,7 +48,12 @@ export function TicketFilters({ params, statusCounts, onChange }: TicketFiltersP
         </button>
       </div>
       <div className={styles.row}>
-        <SearchBox value={value("search")} onSearch={(search) => onChange({ search })} />
+        <SearchBox
+          label="Search tickets"
+          placeholder="Search subjects and customers"
+          value={value("search")}
+          onSearch={(search) => onChange({ search })}
+        />
         <select
           aria-label="Priority"
           value={value("priority")}
