@@ -1,0 +1,24 @@
+.rating {
+  display: grid;
+  gap: 8px;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comment {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.secondary {
+  color: var(--ink-soft);
+}
+
+.link {
+  color: var(--link);
+  overflow-wrap: anywhere;
+}

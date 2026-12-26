@@ -1,5 +1,5 @@
 import { Inbox, type LucideIcon } from "lucide-react";
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useMatch } from "react-router";
 import styles from "./Layout.module.css";
 
 /** Add a line here when a feature has a page of its own. */
@@ -8,6 +8,8 @@ const PAGES: { to: string; label: string; icon: LucideIcon }[] = [
 ];
 
 export function Layout() {
+  // A ticket's page belongs to the ticket list, though its address isn't under "/"
+  const isOnTicket = useMatch("/tickets/:ticketId") !== null;
   return (
     <>
       <header className={styles.bar}>
@@ -20,7 +22,11 @@ export function Layout() {
           </NavLink>
           <nav aria-label="Main" className={styles.nav}>
             {PAGES.map(({ to, label, icon: Icon }) => (
-              <NavLink key={to} to={to} className={styles.link}>
+              <NavLink
+                key={to}
+                to={to}
+                className={`${styles.link} ${to === "/" && isOnTicket ? styles.current : ""}`}
+              >
                 <Icon size={17} aria-hidden />
                 {label}
               </NavLink>

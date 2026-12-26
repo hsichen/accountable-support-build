@@ -62,7 +62,29 @@
 }
 
 .subject {
+  color: inherit;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.table tbody tr:hover .subject {
+  color: var(--link);
+}
+
+/* The link covers its row, so a click anywhere on the row opens the ticket */
+.table tbody tr {
+  position: relative;
+}
+
+.subject::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+
+/* Above the link, so pointing at a date still shows the full one */
+.table time {
+  position: relative;
 }
 
 .secondary {
