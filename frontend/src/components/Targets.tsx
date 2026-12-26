@@ -1,11 +1,12 @@
 import { AlarmClock, AlarmClockOff, Check, Clock, type LucideIcon } from "lucide-react";
 import type { Ticket } from "../api";
-import { fullDate } from "../dates";
+import { dateAndTime } from "../dates";
 import { duration, targetProgress, type Target, type TargetState } from "../sla";
 import { useNow } from "../useNow";
 import styles from "./Targets.module.css";
 
 const LABELS: Record<Target, string> = { reply: "Reply", solve: "Solve" };
+const FULL_LABELS: Record<Target, string> = { reply: "First reply", solve: "Solve" };
 
 const LOOKS: Record<TargetState, { icon: LucideIcon; style: string | undefined }> = {
   "on time": { icon: Clock, style: undefined },
@@ -14,11 +15,14 @@ const LOOKS: Record<TargetState, { icon: LucideIcon; style: string | undefined }
   met: { icon: Check, style: styles.met },
 };
 
-/** The time left to first reply to a ticket and to solve it, or how each one ended. */
-export function Targets({ ticket }: { ticket: Ticket }) {
+/**
+ * The time left to first reply to a ticket and to solve it, or how each one ended.
+ * `showDue` adds when each one is due, where there's room for it.
+ */
+export function Targets({ ticket, showDue = false }: { ticket: Ticket; showDue?: boolean }) {
   const now = useNow();
   return (
-    <dl className={styles.targets}>
+    <dl className={`${styles.targets} ${showDue ? styles.roomy : ""}`}>
       {(["reply", "solve"] as const).map((target) => {
         const { state, isRunning, left } = targetProgress(ticket, target, now);
         const { icon: Icon, style } = LOOKS[state];
@@ -31,15 +35,13 @@ export function Targets({ ticket }: { ticket: Ticket }) {
 
         return (
           <div key={target}>
-            <dt>{LABELS[target]}</dt>
-            <dd
-              className={state === "breached" && isRunning ? styles.breached : style}
-              title={`Due ${fullDate(due)}`}
-            >
+            <dt>{showDue ? FULL_LABELS[target] : LABELS[target]}</dt>
+            <dd className={state === "breached" && isRunning ? styles.breached : style}>
               <Icon size={13} aria-hidden />
               {text}
               {state === "close" && <span className="visually-hidden">, close to its target</span>}
             </dd>
+            {showDue && <dd className={styles.due}>Due {dateAndTime(due)}</dd>}
           </div>
         );
       })}

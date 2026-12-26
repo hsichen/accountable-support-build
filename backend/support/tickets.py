@@ -6,7 +6,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, StringConstraints
-from sqlalchemy import ColumnElement, RowMapping, Select, case, func, insert, or_, select
+from sqlalchemy import ColumnElement, Connection, RowMapping, Select, case, func, insert, or_, select
 
 from support.database import Database, fold
 from support.schema import (
@@ -127,6 +127,15 @@ def to_ticket(row: RowMapping) -> Ticket:
     )
 
 
+def team_member_name(db: Connection, member_id: int) -> str:
+    """The name of a team member someone chose, or an error if there's nobody with that id."""
+    member = select(team_members.c.name).where(team_members.c.id == member_id)
+    name: str | None = db.scalar(member)
+    if name is None:
+        raise HTTPException(422, "That team member doesn't exist")
+    return name
+
+
 def matches_search(search: str) -> list[ColumnElement[bool]]:
     """Every word must appear in the subject, the contact's name or the organization's name."""
     searched = (tickets.c.subject, contacts.c.name, organizations.c.name)
@@ -185,9 +194,7 @@ def add_ticket(new: NewTicket, db: Database) -> Ticket:
     if db.scalar(select(contacts.c.id).where(contacts.c.id == new.contact_id)) is None:
         raise HTTPException(422, "That customer doesn't exist")
     if new.assignee_id is not None:
-        member = select(team_members.c.id).where(team_members.c.id == new.assignee_id)
-        if db.scalar(member) is None:
-            raise HTTPException(422, "That team member doesn't exist")
+        team_member_name(db, new.assignee_id)
 
     now = datetime.now(UTC)
     ticket_id = db.execute(

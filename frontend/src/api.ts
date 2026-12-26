@@ -51,16 +51,78 @@ export interface NewTicket {
   assignee_id: number | null;
 }
 
+export type MessageKind = "customer" | "reply" | "note";
+
+interface EntryBase {
+  id: number;
+  /** Null for a customer's message, or when nobody was assigned. */
+  author: Person | null;
+  created_at: string;
+}
+
+export interface MessageEntry extends EntryBase {
+  kind: MessageKind;
+  body: string;
+}
+
+export interface ChangeEntry extends EntryBase {
+  kind: "change";
+  field: "status" | "priority" | "assignee";
+  /** As shown on screen. An assignee is a name, and null means unassigned. */
+  old_value: string | null;
+  new_value: string | null;
+}
+
+export type Entry = MessageEntry | ChangeEntry;
+
+export interface TicketDetail {
+  ticket: Ticket;
+  contact: Contact;
+  /** Oldest first. */
+  entries: Entry[];
+}
+
+export interface NewEntry {
+  kind: MessageKind;
+  body: string;
+}
+
+/** Only what's different. A null assignee means unassigned. */
+export interface TicketChanges {
+  status?: Status;
+  priority?: Priority;
+  assignee_id?: number | null;
+}
+
+export class RequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, options);
-  if (!response.ok)
-    throw new Error(`${options?.method ?? "GET"} ${path} failed: ${response.status}`);
+  if (!response.ok) {
+    const { status } = response;
+    throw new RequestError(`${options?.method ?? "GET"} ${path} failed: ${status}`, status);
+  }
   return response.json() as Promise<T>;
 }
 
 export function post<T>(path: string, body: unknown): Promise<T> {
+  return send<T>("POST", path, body);
+}
+
+export function patch<T>(path: string, body: unknown): Promise<T> {
+  return send<T>("PATCH", path, body);
+}
+
+function send<T>(method: string, path: string, body: unknown): Promise<T> {
   return request<T>(path, {
-    method: "POST",
+    method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });

@@ -18,7 +18,6 @@
 }
 
 .targets dd {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -47,4 +46,25 @@
   background: var(--raspberry);
   color: #ffffff;
   font-weight: 600;
+}
+
+.roomy {
+  gap: 12px;
+}
+
+.roomy div {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.roomy dt {
+  width: auto;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.roomy .due {
+  width: 100%;
+  padding: 0;
+  color: var(--ink-soft);
 }

@@ -1,0 +1,77 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.heading {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 24px;
+}
+
+.main,
+.side {
+  display: grid;
+  gap: 20px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.secondary {
+  color: var(--ink-soft);
+}
+
+.email {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--link);
+  overflow-wrap: anywhere;
+}
+
+.dates {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.dates div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dates dt {
+  color: var(--ink-soft);
+}
+
+.dates dd {
+  margin: 0;
+}
