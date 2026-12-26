@@ -23,17 +23,10 @@ from support.schema import (
     ticket_entries,
     tickets,
 )
+from support.sla import TARGET_HOURS
 
 FIRST_TICKET_NUMBER = 1001
 HISTORY_DAYS = 90
-
-# Hours to the first reply and to solving, from docs/intent.md
-TARGET_HOURS = {
-    Priority.URGENT: (1, 4),
-    Priority.HIGH: (4, 24),
-    Priority.NORMAL: (8, 72),
-    Priority.LOW: (24, 168),
-}
 
 # The tickets that aren't solved: priority, status, age in hours, and hours to the first reply.
 # The ages put some close to a target and some past one, whatever time the data is created.

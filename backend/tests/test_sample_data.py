@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import Connection, func, select
 
 from support.database import open_database
-from support.sample_data import TARGET_HOURS, insert_sample_data
+from support.sample_data import insert_sample_data
 from support.schema import (
     Priority,
     Status,
@@ -19,6 +19,7 @@ from support.schema import (
     ticket_entries,
     tickets,
 )
+from support.sla import TARGET_HOURS
 
 
 def count(db: Connection, table: object) -> int:

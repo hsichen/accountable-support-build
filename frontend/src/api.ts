@@ -40,6 +40,8 @@ export interface Ticket {
   created_at: string;
   first_answered_at: string | null;
   solved_at: string | null;
+  reply_due_at: string;
+  solve_due_at: string;
   rating: Rating | null;
 }
 
