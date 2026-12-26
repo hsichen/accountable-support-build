@@ -1,0 +1,108 @@
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 22px 24px 18px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--page);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toggle:hover {
+  background: #e3ebed;
+  color: var(--ink);
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.barKey {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.lineKey {
+  width: 3px;
+  height: 15px;
+  border-radius: 2px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 6px 8px;
+}
+
+.table thead th {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+
+.table td {
+  font-variant-numeric: tabular-nums;
+}

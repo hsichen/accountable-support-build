@@ -1,10 +1,11 @@
-import { Inbox, type LucideIcon } from "lucide-react";
+import { ChartColumn, Inbox, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useMatch } from "react-router";
 import styles from "./Layout.module.css";
 
 /** Add a line here when a feature has a page of its own. */
 const PAGES: { to: string; label: string; icon: LucideIcon }[] = [
   { to: "/", label: "Tickets", icon: Inbox },
+  { to: "/dashboard", label: "Dashboard", icon: ChartColumn },
 ];
 
 export function Layout() {
