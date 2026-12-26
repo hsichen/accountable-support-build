@@ -19,6 +19,7 @@ from support.schema import (
     ticket_entries,
     tickets,
 )
+from support.sla import NEXT_DUE, due_times, is_breached
 
 router = APIRouter(prefix="/api/tickets")
 
@@ -41,6 +42,8 @@ class Ticket(BaseModel):
     created_at: datetime
     first_answered_at: datetime | None
     solved_at: datetime | None
+    reply_due_at: datetime
+    solve_due_at: datetime
 
 
 class TicketList(BaseModel):
@@ -68,6 +71,7 @@ class SortColumn(StrEnum):
     STATUS = "status"
     PRIORITY = "priority"
     ASSIGNEE = "assignee"
+    DUE = "due"
     CREATED = "created"
 
 
@@ -83,6 +87,7 @@ SORT_BY: dict[SortColumn, ColumnElement[Any]] = {
     SortColumn.STATUS: rank(tickets.c.status, Status),
     SortColumn.PRIORITY: rank(tickets.c.priority, Priority),
     SortColumn.ASSIGNEE: func.fold(team_members.c.name),
+    SortColumn.DUE: NEXT_DUE,
     SortColumn.CREATED: tickets.c.created_at,
 }
 
@@ -105,6 +110,7 @@ def to_ticket(row: RowMapping) -> Ticket:
     assignee = None
     if row["assignee_id"] is not None:
         assignee = Person(id=row["assignee_id"], name=row["assignee_name"])
+    reply_due_at, solve_due_at = due_times(row["priority"], row["created_at"])
     return Ticket(
         id=row["id"],
         subject=row["subject"],
@@ -116,6 +122,8 @@ def to_ticket(row: RowMapping) -> Ticket:
         created_at=row["created_at"],
         first_answered_at=row["first_answered_at"],
         solved_at=row["solved_at"],
+        reply_due_at=reply_due_at,
+        solve_due_at=solve_due_at,
     )
 
 
@@ -147,6 +155,7 @@ def list_tickets(
     assignee_id: Annotated[
         int | Literal["none"] | None, Query(description='"none" finds unassigned tickets')
     ] = None,
+    breached: Annotated[bool, Query(description="Only tickets that missed a target")] = False,
     sort: SortColumn = SortColumn.CREATED,
     direction: Literal["asc", "desc"] = "desc",
 ) -> TicketList:
@@ -159,6 +168,8 @@ def list_tickets(
         conditions.append(tickets.c.assignee_id.is_(None))
     elif assignee_id is not None:
         conditions.append(tickets.c.assignee_id == assignee_id)
+    if breached:
+        conditions.append(is_breached(datetime.now(UTC)))
     matching = select_tickets().where(*conditions)
 
     found = matching.subquery()

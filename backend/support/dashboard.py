@@ -9,8 +9,8 @@ from pydantic import BaseModel
 from sqlalchemy import Row, select
 
 from support.database import Database
-from support.sample_data import TARGET_HOURS
 from support.schema import Priority, Status, ratings, tickets
+from support.sla import TARGET_HOURS
 
 router = APIRouter(prefix="/api/dashboard")
 

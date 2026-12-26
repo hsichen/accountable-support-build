@@ -21,6 +21,8 @@ export function useTickets(params: URLSearchParams) {
     queryKey: [TICKETS_KEY, "list", query],
     queryFn: () => request<TicketList>(`/tickets?${query}`),
     placeholderData: keepPreviousData,
+    // Tickets become breached as time passes, without anyone changing them
+    refetchInterval: params.has("breached") ? 60_000 : false,
   });
 }
 
