@@ -1,4 +1,4 @@
-import { BookOpen, Inbox, type LucideIcon } from "lucide-react";
+import { BookOpen, ChartColumn, Inbox, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useMatch } from "react-router";
 import styles from "./Layout.module.css";
 
@@ -6,6 +6,7 @@ import styles from "./Layout.module.css";
 const PAGES: { to: string; label: string; icon: LucideIcon }[] = [
   { to: "/", label: "Tickets", icon: Inbox },
   { to: "/articles", label: "Knowledge base", icon: BookOpen },
+  { to: "/dashboard", label: "Dashboard", icon: ChartColumn },
 ];
 
 export function Layout() {

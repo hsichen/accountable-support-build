@@ -4,6 +4,7 @@ import { ArticlePage } from "./articles/ArticlePage";
 import { EditArticlePage, NewArticlePage } from "./articles/ArticleEditorPages";
 import { Layout } from "./components/Layout";
 import { NotFoundPage } from "./components/NotFoundPage";
+import { DashboardPage } from "./dashboard/DashboardPage";
 import { TicketListPage } from "./tickets/TicketListPage";
 import { TicketPage } from "./tickets/TicketPage";
 
@@ -17,6 +18,7 @@ export function App() {
         <Route path="articles/new" element={<NewArticlePage />} />
         <Route path="articles/:articleId" element={<ArticlePage />} />
         <Route path="articles/:articleId/edit" element={<EditArticlePage />} />
+        <Route path="dashboard" element={<DashboardPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
