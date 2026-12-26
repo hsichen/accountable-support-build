@@ -164,10 +164,11 @@ test("adding a ticket returns to the full list with the new one in it", async ()
   await user.selectOptions(dialog.getByLabelText("Assignee"), "Rosa Delgado");
   await user.click(dialog.getByRole("button", { name: "Add ticket" }));
 
+  // The filtered list refreshes first, so wait for the full one
+  await waitFor(() => expect(lastSearch()).toEqual({}));
   expect(await screen.findByText("Till won't open")).toBeInTheDocument();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(screen.getByRole("status")).toHaveTextContent("Ticket 1002 added for Kestrel Freight");
-  expect(lastSearch()).toEqual({});
   const sent = fetchMock.mock.calls.find(([, options]) => options?.method === "POST")![1]!.body;
   expect(JSON.parse(String(sent))).toEqual({
     subject: "Till won't open",

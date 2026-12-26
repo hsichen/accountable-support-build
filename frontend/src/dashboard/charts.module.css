@@ -1,0 +1,19 @@
+.empty {
+  margin: auto;
+  color: var(--ink-soft);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.times {
+  min-width: 0;
+}
+
+.times h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
