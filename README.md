@@ -24,6 +24,7 @@ The first run downloads what it needs, which can take a few minutes. When it say
 ### What it does so far
 
 - **Tickets**: the landing page lists every ticket. You can search subjects and customers, filter by status, priority, customer and assignee, sort by any column and add a new ticket.
+- **Dashboard**: charts for the past 14 weeks show ticket volume, the median time to first reply and to solve for each priority, SLA breaches and the satisfaction score. Any chart can be shown as a table.
 
 It starts with sample data: about 150 tickets from the past three months, dated relative to the day you first run it. The conversations, help articles and ratings are in the database, ready for the features that will show them.
 
