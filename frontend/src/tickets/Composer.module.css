@@ -1,0 +1,51 @@
+.composer {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.note {
+  background: #fff3d9;
+}
+
+.kinds {
+  display: flex;
+  gap: 6px;
+}
+
+.kinds button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.kinds button:hover {
+  background: rgb(7 59 76 / 8%);
+}
+
+.kinds button[aria-pressed="true"] {
+  background: var(--midnight);
+  color: #ffffff;
+}
+
+.problem {
+  color: var(--danger-ink);
+  font-weight: 550;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.actions p {
+  color: var(--ink-soft);
+}

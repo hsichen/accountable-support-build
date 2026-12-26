@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import type { Ticket } from "../api";
 import { PriorityLabel, StatusBadge } from "../components/Badges";
-import { fullDate, timeAgo } from "../dates";
+import { TimeAgo } from "../components/TimeAgo";
 import type { SortColumn } from "./filters";
+import { TicketLink } from "./TicketLink";
 import styles from "./TicketTable.module.css";
 
 export interface TicketColumn {
@@ -22,7 +23,11 @@ export const COLUMNS: TicketColumn[] = [
   {
     label: "Subject",
     sort: "subject",
-    render: (ticket) => <span className={styles.subject}>{ticket.subject}</span>,
+    render: (ticket) => (
+      <TicketLink id={ticket.id} className={styles.subject}>
+        {ticket.subject}
+      </TicketLink>
+    ),
   },
   {
     label: "Customer",
@@ -49,10 +54,6 @@ export const COLUMNS: TicketColumn[] = [
   {
     label: "Created",
     sort: "created",
-    render: (ticket) => (
-      <time dateTime={ticket.created_at} title={fullDate(ticket.created_at)}>
-        {timeAgo(ticket.created_at)}
-      </time>
-    ),
+    render: (ticket) => <TimeAgo at={ticket.created_at} />,
   },
 ];
