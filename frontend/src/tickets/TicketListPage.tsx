@@ -8,6 +8,7 @@ import { nextSorting, readSorting, withChanges } from "./filters";
 import { NewTicketDialog } from "./NewTicketDialog";
 import { useTickets } from "./queries";
 import { TicketFilters } from "./TicketFilters";
+import { TicketLink } from "./TicketLink";
 import styles from "./TicketListPage.module.css";
 import { TicketTable } from "./TicketTable";
 
@@ -32,7 +33,10 @@ export function TicketListPage() {
         <p role="status" className={styles.added}>
           {added && (
             <>
-              Ticket <span className="mono">{added.id}</span> added for {added.organization.name}
+              <TicketLink id={added.id}>
+                Ticket <span className="mono">{added.id}</span>
+              </TicketLink>{" "}
+              added for {added.organization.name}
             </>
           )}
         </p>
