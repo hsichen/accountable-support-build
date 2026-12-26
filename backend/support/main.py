@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from support import people, satisfaction, ticket_detail, tickets
+from support import dashboard, people, satisfaction, ticket_detail, tickets
 from support.database import database_path, open_database, prepare_database
 
 
@@ -24,6 +24,7 @@ def create_app(path: Path | None = None) -> FastAPI:
     app.include_router(tickets.router)
     app.include_router(ticket_detail.router)
     app.include_router(satisfaction.router)
+    app.include_router(dashboard.router)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:

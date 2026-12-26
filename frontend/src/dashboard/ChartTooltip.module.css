@@ -1,0 +1,29 @@
+.tooltip {
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  background: var(--midnight);
+  box-shadow: 0 6px 24px rgb(7 59 76 / 25%);
+  color: var(--sea-mist);
+  font-size: 13.5px;
+}
+
+.title {
+  margin-bottom: 4px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.line strong {
+  color: #ffffff;
+}
+
+.key {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
